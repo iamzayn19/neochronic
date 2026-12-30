@@ -1,25 +1,25 @@
-# SayWhen
+# NeoChronic
 
 Turn text like "next friday 3pm" into a Ruby `Time`.
 
-SayWhen is a maintained fork of [Chronic](https://github.com/mojombo/chronic), whose last release
+NeoChronic is a maintained fork of [Chronic](https://github.com/mojombo/chronic), whose last release
 was in 2013. The API and options are the same. The bugs below are fixed.
 
 ## Install
 
 ```
-$ gem install saywhen
+$ gem install neochronic
 ```
 
 Coming from Chronic, change the gem name and the constant:
 
 ```ruby
-SayWhen.parse('tomorrow at 9am')   # was Chronic.parse('tomorrow at 9am')
+NeoChronic.parse('tomorrow at 9am')   # was Chronic.parse('tomorrow at 9am')
 ```
 
 ## What's fixed
 
-| Text | Chronic 0.10.2 | SayWhen |
+| Text | Chronic 0.10.2 | NeoChronic |
 |---|---|---|
 | `today at noon`, on the day clocks go forward | midnight, the next day | noon today |
 | `27-03-2016 00:30`, London | 28 March 2016 | 27 March 2016 |
@@ -36,44 +36,44 @@ The full list is in [HISTORY.md](HISTORY.md).
 ## Usage
 
 ```ruby
-require 'saywhen'
+require 'neochronic'
 
 Time.now   #=> Sun Aug 27 23:18:25 PDT 2006
 
-SayWhen.parse('tomorrow')
+NeoChronic.parse('tomorrow')
   #=> Mon Aug 28 12:00:00 PDT 2006
 
-SayWhen.parse('monday', :context => :past)
+NeoChronic.parse('monday', :context => :past)
   #=> Mon Aug 21 12:00:00 PDT 2006
 
-SayWhen.parse('this tuesday 5:00')
+NeoChronic.parse('this tuesday 5:00')
   #=> Tue Aug 29 17:00:00 PDT 2006
 
-SayWhen.parse('this tuesday 5:00', :ambiguous_time_range => :none)
+NeoChronic.parse('this tuesday 5:00', :ambiguous_time_range => :none)
   #=> Tue Aug 29 05:00:00 PDT 2006
 
-SayWhen.parse('may 27th', :now => Time.local(2000, 1, 1))
+NeoChronic.parse('may 27th', :now => Time.local(2000, 1, 1))
   #=> Sat May 27 12:00:00 PDT 2000
 
-SayWhen.parse('may 27th', :guess => false)
+NeoChronic.parse('may 27th', :guess => false)
   #=> Sun May 27 00:00:00 PDT 2007..Mon May 28 00:00:00 PDT 2007
 
-SayWhen.parse('6/4/2012', :endian_precedence => :little)
+NeoChronic.parse('6/4/2012', :endian_precedence => :little)
   #=> Fri Apr 06 00:00:00 PDT 2012
 
-SayWhen.parse('INVALID DATE')
+NeoChronic.parse('INVALID DATE')
   #=> nil
 ```
 
-If the parser can find a date or time, either a Time or SayWhen::Span
+If the parser can find a date or time, either a Time or NeoChronic::Span
 will be returned (depending on the value of `:guess`). If no
 date or time can be found, `nil` will be returned.
 
-See `SayWhen.parse` for detailed usage instructions.
+See `NeoChronic.parse` for detailed usage instructions.
 
 ## Examples
 
-SayWhen can parse a huge variety of date and time formats. Following is a
+NeoChronic can parse a huge variety of date and time formats. Following is a
 small sample of strings that will be properly parsed. Parsing is case
 insensitive and will handle common abbreviations and misspellings.
 
@@ -171,7 +171,7 @@ insensitive and will handle common abbreviations and misspellings.
 
 ## Time Zones
 
-SayWhen allows you to set which Time class to use when constructing times. By
+NeoChronic allows you to set which Time class to use when constructing times. By
 default, the built in Ruby time class creates times in your system's local
 time zone. You can set this to something like ActiveSupport's
 [TimeZone](http://api.rubyonrails.org/classes/ActiveSupport/TimeZone.html)
@@ -179,14 +179,14 @@ class to get full time zone support.
 
 ```
 >> Time.zone = "UTC"
->> SayWhen.time_class = Time.zone
->> SayWhen.parse("June 15 2006 at 5:45 AM")
+>> NeoChronic.time_class = Time.zone
+>> NeoChronic.parse("June 15 2006 at 5:45 AM")
 => Thu, 15 Jun 2006 05:45:00 UTC +00:00
 ```
 
 ## Limitations
 
-SayWhen uses Ruby's built in Time class for all time storage and computation.
+NeoChronic uses Ruby's built in Time class for all time storage and computation.
 Because of this, only times that the Time class can handle will be properly
 parsed. Parsing for times outside of this range will simply return `nil`.
 Support for a wider range of times is planned for a future release.

@@ -10,7 +10,7 @@ class TestRepeaterMonthName < TestCase
   def test_next
     # future
 
-    mays = SayWhen::RepeaterMonthName.new(:may)
+    mays = NeoChronic::RepeaterMonthName.new(:may)
     mays.start = @now
 
     next_may = mays.next(:future)
@@ -21,7 +21,7 @@ class TestRepeaterMonthName < TestCase
     assert_equal Time.local(2008, 5), next_next_may.begin
     assert_equal Time.local(2008, 6), next_next_may.end
 
-    decembers = SayWhen::RepeaterMonthName.new(:december)
+    decembers = NeoChronic::RepeaterMonthName.new(:december)
     decembers.start = @now
 
     next_december = decembers.next(:future)
@@ -30,7 +30,7 @@ class TestRepeaterMonthName < TestCase
 
     # past
 
-    mays = SayWhen::RepeaterMonthName.new(:may)
+    mays = NeoChronic::RepeaterMonthName.new(:may)
     mays.start = @now
 
     assert_equal Time.local(2006, 5), mays.next(:past).begin
@@ -38,14 +38,14 @@ class TestRepeaterMonthName < TestCase
   end
 
   def test_this
-    octobers = SayWhen::RepeaterMonthName.new(:october)
+    octobers = NeoChronic::RepeaterMonthName.new(:october)
     octobers.start = @now
 
     this_october = octobers.this(:future)
     assert_equal Time.local(2006, 10, 1), this_october.begin
     assert_equal Time.local(2006, 11, 1), this_october.end
 
-    aprils = SayWhen::RepeaterMonthName.new(:april)
+    aprils = NeoChronic::RepeaterMonthName.new(:april)
     aprils.start = @now
 
     this_april = aprils.this(:past)

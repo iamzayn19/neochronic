@@ -7,7 +7,7 @@ class TestRepeaterMinute < TestCase
   end
 
   def test_next_future
-    minutes = SayWhen::RepeaterMinute.new(:minute)
+    minutes = NeoChronic::RepeaterMinute.new(:minute)
     minutes.start = @now
 
     next_minute = minutes.next(:future)
@@ -20,7 +20,7 @@ class TestRepeaterMinute < TestCase
   end
 
   def test_next_past
-    minutes = SayWhen::RepeaterMinute.new(:minute)
+    minutes = NeoChronic::RepeaterMinute.new(:minute)
     minutes.start = @now
 
     prev_minute = minutes.next(:past)

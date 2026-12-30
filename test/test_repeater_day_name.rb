@@ -7,19 +7,19 @@ class TestRepeaterDayName < TestCase
   end
 
   def test_match
-    token = SayWhen::Token.new('saturday')
-    repeater = SayWhen::Repeater.scan_for_day_names(token)
-    assert_equal SayWhen::RepeaterDayName, repeater.class
+    token = NeoChronic::Token.new('saturday')
+    repeater = NeoChronic::Repeater.scan_for_day_names(token)
+    assert_equal NeoChronic::RepeaterDayName, repeater.class
     assert_equal :saturday, repeater.type
 
-    token = SayWhen::Token.new('sunday')
-    repeater = SayWhen::Repeater.scan_for_day_names(token)
-    assert_equal SayWhen::RepeaterDayName, repeater.class
+    token = NeoChronic::Token.new('sunday')
+    repeater = NeoChronic::Repeater.scan_for_day_names(token)
+    assert_equal NeoChronic::RepeaterDayName, repeater.class
     assert_equal :sunday, repeater.type
   end
 
   def test_next_future
-    mondays = SayWhen::RepeaterDayName.new(:monday)
+    mondays = NeoChronic::RepeaterDayName.new(:monday)
     mondays.start = @now
 
     span = mondays.next(:future)
@@ -34,7 +34,7 @@ class TestRepeaterDayName < TestCase
   end
 
   def test_next_past
-    mondays = SayWhen::RepeaterDayName.new(:monday)
+    mondays = NeoChronic::RepeaterDayName.new(:monday)
     mondays.start = @now
 
     span = mondays.next(:past)

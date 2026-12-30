@@ -8,119 +8,119 @@ class TestHandler < TestCase
   end
 
   def definitions
-    @definitions ||= SayWhen::SpanDictionary.new.definitions
+    @definitions ||= NeoChronic::SpanDictionary.new.definitions
   end
 
   def test_handler_class_1
-    handler = SayWhen::Handler.new([:repeater], :handler)
+    handler = NeoChronic::Handler.new([:repeater], :handler)
 
-    tokens = [SayWhen::Token.new('friday')]
-    tokens[0].tag(SayWhen::RepeaterDayName.new(:friday))
+    tokens = [NeoChronic::Token.new('friday')]
+    tokens[0].tag(NeoChronic::RepeaterDayName.new(:friday))
 
     assert handler.match(tokens, definitions)
 
-    tokens << SayWhen::Token.new('afternoon')
-    tokens[1].tag(SayWhen::RepeaterDayPortion.new(:afternoon))
+    tokens << NeoChronic::Token.new('afternoon')
+    tokens[1].tag(NeoChronic::RepeaterDayPortion.new(:afternoon))
 
     assert !handler.match(tokens, definitions)
   end
 
   def test_handler_class_2
-    handler = SayWhen::Handler.new([:repeater, :repeater?], :handler)
+    handler = NeoChronic::Handler.new([:repeater, :repeater?], :handler)
 
-    tokens = [SayWhen::Token.new('friday')]
-    tokens[0].tag(SayWhen::RepeaterDayName.new(:friday))
-
-    assert handler.match(tokens, definitions)
-
-    tokens << SayWhen::Token.new('afternoon')
-    tokens[1].tag(SayWhen::RepeaterDayPortion.new(:afternoon))
+    tokens = [NeoChronic::Token.new('friday')]
+    tokens[0].tag(NeoChronic::RepeaterDayName.new(:friday))
 
     assert handler.match(tokens, definitions)
 
-    tokens << SayWhen::Token.new('afternoon')
-    tokens[2].tag(SayWhen::RepeaterDayPortion.new(:afternoon))
+    tokens << NeoChronic::Token.new('afternoon')
+    tokens[1].tag(NeoChronic::RepeaterDayPortion.new(:afternoon))
+
+    assert handler.match(tokens, definitions)
+
+    tokens << NeoChronic::Token.new('afternoon')
+    tokens[2].tag(NeoChronic::RepeaterDayPortion.new(:afternoon))
 
     assert !handler.match(tokens, definitions)
   end
 
   def test_handler_class_3
-    handler = SayWhen::Handler.new([:repeater, 'time?'], :handler)
+    handler = NeoChronic::Handler.new([:repeater, 'time?'], :handler)
 
-    tokens = [SayWhen::Token.new('friday')]
-    tokens[0].tag(SayWhen::RepeaterDayName.new(:friday))
+    tokens = [NeoChronic::Token.new('friday')]
+    tokens[0].tag(NeoChronic::RepeaterDayName.new(:friday))
 
     assert handler.match(tokens, definitions)
 
-    tokens << SayWhen::Token.new('afternoon')
-    tokens[1].tag(SayWhen::RepeaterDayPortion.new(:afternoon))
+    tokens << NeoChronic::Token.new('afternoon')
+    tokens[1].tag(NeoChronic::RepeaterDayPortion.new(:afternoon))
 
     assert !handler.match(tokens, definitions)
   end
 
   def test_handler_class_4
-    handler = SayWhen::Handler.new([:repeater_month_name, :scalar_day, 'time?'], :handler)
+    handler = NeoChronic::Handler.new([:repeater_month_name, :scalar_day, 'time?'], :handler)
 
-    tokens = [SayWhen::Token.new('may')]
-    tokens[0].tag(SayWhen::RepeaterMonthName.new(:may))
+    tokens = [NeoChronic::Token.new('may')]
+    tokens[0].tag(NeoChronic::RepeaterMonthName.new(:may))
 
     assert !handler.match(tokens, definitions)
 
-    tokens << SayWhen::Token.new('27')
-    tokens[1].tag(SayWhen::ScalarDay.new(27))
+    tokens << NeoChronic::Token.new('27')
+    tokens[1].tag(NeoChronic::ScalarDay.new(27))
 
     assert handler.match(tokens, definitions)
   end
 
   def test_handler_class_5
-    handler = SayWhen::Handler.new([:repeater, 'time?'], :handler)
+    handler = NeoChronic::Handler.new([:repeater, 'time?'], :handler)
 
-    tokens = [SayWhen::Token.new('friday')]
-    tokens[0].tag(SayWhen::RepeaterDayName.new(:friday))
-
-    assert handler.match(tokens, definitions)
-
-    tokens << SayWhen::Token.new('5:00')
-    tokens[1].tag(SayWhen::RepeaterTime.new('5:00'))
+    tokens = [NeoChronic::Token.new('friday')]
+    tokens[0].tag(NeoChronic::RepeaterDayName.new(:friday))
 
     assert handler.match(tokens, definitions)
 
-    tokens << SayWhen::Token.new('pm')
-    tokens[2].tag(SayWhen::RepeaterDayPortion.new(:pm))
+    tokens << NeoChronic::Token.new('5:00')
+    tokens[1].tag(NeoChronic::RepeaterTime.new('5:00'))
+
+    assert handler.match(tokens, definitions)
+
+    tokens << NeoChronic::Token.new('pm')
+    tokens[2].tag(NeoChronic::RepeaterDayPortion.new(:pm))
 
     assert handler.match(tokens, definitions)
   end
 
   def test_handler_class_6
-    handler = SayWhen::Handler.new([:scalar, :repeater, :pointer], :handler)
+    handler = NeoChronic::Handler.new([:scalar, :repeater, :pointer], :handler)
 
-    tokens = [SayWhen::Token.new('3'),
-              SayWhen::Token.new('years'),
-              SayWhen::Token.new('past')]
+    tokens = [NeoChronic::Token.new('3'),
+              NeoChronic::Token.new('years'),
+              NeoChronic::Token.new('past')]
 
-    tokens[0].tag(SayWhen::Scalar.new(3))
-    tokens[1].tag(SayWhen::RepeaterYear.new(:year))
-    tokens[2].tag(SayWhen::Pointer.new(:past))
+    tokens[0].tag(NeoChronic::Scalar.new(3))
+    tokens[1].tag(NeoChronic::RepeaterYear.new(:year))
+    tokens[2].tag(NeoChronic::Pointer.new(:past))
 
     assert handler.match(tokens, definitions)
   end
 
   def test_handler_class_7
-    handler = SayWhen::Handler.new([[:separator_on, :separator_at], :scalar], :handler)
+    handler = NeoChronic::Handler.new([[:separator_on, :separator_at], :scalar], :handler)
 
-    tokens = [SayWhen::Token.new('at'),
-              SayWhen::Token.new('14')]
+    tokens = [NeoChronic::Token.new('at'),
+              NeoChronic::Token.new('14')]
 
-    tokens[0].tag(SayWhen::SeparatorAt.new('at'))
-    tokens[1].tag(SayWhen::Scalar.new(14))
+    tokens[0].tag(NeoChronic::SeparatorAt.new('at'))
+    tokens[1].tag(NeoChronic::Scalar.new(14))
 
     assert handler.match(tokens, definitions)
 
-    tokens = [SayWhen::Token.new('on'),
-              SayWhen::Token.new('15')]
+    tokens = [NeoChronic::Token.new('on'),
+              NeoChronic::Token.new('15')]
 
-    tokens[0].tag(SayWhen::SeparatorOn.new('on'))
-    tokens[1].tag(SayWhen::Scalar.new(15))
+    tokens[0].tag(NeoChronic::SeparatorOn.new('on'))
+    tokens[1].tag(NeoChronic::Scalar.new(15))
 
     assert handler.match(tokens, definitions)
   end

@@ -1,9 +1,9 @@
 # 1.0.0 / 2026-12-30
 
-First release as SayWhen, a fork of Chronic. Issue numbers are from
+First release as NeoChronic, a fork of Chronic. Issue numbers are from
 [mojombo/chronic](https://github.com/mojombo/chronic/issues).
 
-* Rename `Chronic` to `SayWhen`
+* Rename `Chronic` to `NeoChronic`
 * Days and weeks keep the time of day when clocks change
   (#177, #228, #288, #328, #329, #331, #366, #373, #389)
 * Fix a crash on "last night" on the 1st of a month

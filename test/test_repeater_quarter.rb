@@ -6,14 +6,14 @@ class TestRepeaterQuarter < TestCase
   end
 
   def test_match
-    token = SayWhen::Token.new('q')
-    repeater = SayWhen::Repeater.scan_for_units(token)
-    assert_equal SayWhen::RepeaterQuarter, repeater.class
+    token = NeoChronic::Token.new('q')
+    repeater = NeoChronic::Repeater.scan_for_units(token)
+    assert_equal NeoChronic::RepeaterQuarter, repeater.class
     assert_equal :quarter, repeater.type
   end
 
   def test_this
-    quarter = SayWhen::RepeaterQuarter.new(:quarter)
+    quarter = NeoChronic::RepeaterQuarter.new(:quarter)
     quarter.start = @now
 
     time = quarter.this
@@ -22,7 +22,7 @@ class TestRepeaterQuarter < TestCase
   end
 
   def test_next_future
-    quarter = SayWhen::RepeaterQuarter.new(:quarter)
+    quarter = NeoChronic::RepeaterQuarter.new(:quarter)
     quarter.start = @now
 
     time = quarter.next(:future)
@@ -39,7 +39,7 @@ class TestRepeaterQuarter < TestCase
   end
 
   def test_next_past
-    quarter = SayWhen::RepeaterQuarter.new(:quarter)
+    quarter = NeoChronic::RepeaterQuarter.new(:quarter)
     quarter.start = @now
 
     time = quarter.next(:past)
@@ -56,8 +56,8 @@ class TestRepeaterQuarter < TestCase
   end
 
   def test_offset
-    quarter = SayWhen::RepeaterQuarter.new(:quarter)
-    span = SayWhen::Span.new(@now, @now + 1)
+    quarter = NeoChronic::RepeaterQuarter.new(:quarter)
+    span = NeoChronic::Span.new(@now, @now + 1)
 
     time = quarter.offset(span, 1, :future)
     assert_equal Time.local(2006, 10, 1), time.begin

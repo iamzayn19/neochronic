@@ -8,7 +8,7 @@ class TestRepeaterWeekend < TestCase
   end
 
   def test_next_future
-    weekend = SayWhen::RepeaterWeekend.new(:weekend)
+    weekend = NeoChronic::RepeaterWeekend.new(:weekend)
     weekend.start = @now
 
     next_weekend = weekend.next(:future)
@@ -17,7 +17,7 @@ class TestRepeaterWeekend < TestCase
   end
 
   def test_next_past
-    weekend = SayWhen::RepeaterWeekend.new(:weekend)
+    weekend = NeoChronic::RepeaterWeekend.new(:weekend)
     weekend.start = @now
 
     next_weekend = weekend.next(:past)
@@ -26,7 +26,7 @@ class TestRepeaterWeekend < TestCase
   end
 
   def test_this_future
-    weekend = SayWhen::RepeaterWeekend.new(:weekend)
+    weekend = NeoChronic::RepeaterWeekend.new(:weekend)
     weekend.start = @now
 
     next_weekend = weekend.this(:future)
@@ -35,7 +35,7 @@ class TestRepeaterWeekend < TestCase
   end
 
   def test_this_past
-    weekend = SayWhen::RepeaterWeekend.new(:weekend)
+    weekend = NeoChronic::RepeaterWeekend.new(:weekend)
     weekend.start = @now
 
     next_weekend = weekend.this(:past)
@@ -44,7 +44,7 @@ class TestRepeaterWeekend < TestCase
   end
 
   def test_this_none
-    weekend = SayWhen::RepeaterWeekend.new(:weekend)
+    weekend = NeoChronic::RepeaterWeekend.new(:weekend)
     weekend.start = @now
 
     next_weekend = weekend.this(:future)
@@ -53,19 +53,19 @@ class TestRepeaterWeekend < TestCase
   end
 
   def test_offset
-    span = SayWhen::Span.new(@now, @now + 1)
+    span = NeoChronic::Span.new(@now, @now + 1)
 
-    offset_span = SayWhen::RepeaterWeekend.new(:weekend).offset(span, 3, :future)
+    offset_span = NeoChronic::RepeaterWeekend.new(:weekend).offset(span, 3, :future)
 
     assert_equal Time.local(2006, 9, 2), offset_span.begin
     assert_equal Time.local(2006, 9, 2, 0, 0, 1), offset_span.end
 
-    offset_span = SayWhen::RepeaterWeekend.new(:weekend).offset(span, 1, :past)
+    offset_span = NeoChronic::RepeaterWeekend.new(:weekend).offset(span, 1, :past)
 
     assert_equal Time.local(2006, 8, 12), offset_span.begin
     assert_equal Time.local(2006, 8, 12, 0, 0, 1), offset_span.end
 
-    offset_span = SayWhen::RepeaterWeekend.new(:weekend).offset(span, 0, :future)
+    offset_span = NeoChronic::RepeaterWeekend.new(:weekend).offset(span, 0, :future)
 
     assert_equal Time.local(2006, 8, 12), offset_span.begin
     assert_equal Time.local(2006, 8, 12, 0, 0, 1), offset_span.end

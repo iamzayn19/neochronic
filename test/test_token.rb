@@ -8,7 +8,7 @@ class TestToken < TestCase
   end
 
   def test_token
-    token = SayWhen::Token.new('foo')
+    token = NeoChronic::Token.new('foo')
     assert_equal 0, token.tags.size
     assert !token.tagged?
     token.tag("mytag")
@@ -23,7 +23,7 @@ class TestToken < TestCase
   end
 
   def test_token_inspect_doesnt_mutate_the_word
-    token = SayWhen::Token.new('foo')
+    token = NeoChronic::Token.new('foo')
     token.inspect
     assert_equal 'foo', token.word
   end

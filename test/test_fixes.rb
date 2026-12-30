@@ -11,7 +11,7 @@ class TestFixes < TestCase
   end
 
   def assert_parses(expected, text, now, options = {})
-    actual = SayWhen.parse(text, options.merge(:now => Time.local(*now)))
+    actual = NeoChronic.parse(text, options.merge(:now => Time.local(*now)))
     assert_equal Time.local(*expected), actual, text
   end
 
@@ -45,7 +45,7 @@ class TestFixes < TestCase
     assert_parses [2026, 11, 5, 12], '5th of last month', [2026, 12, 30, 14]
     assert_parses [2026, 12, 7, 12], '1st monday this month', [2026, 12, 30, 14]
     assert_parses [2026, 12, 17, 12], '3rd thursday of the month', [2026, 12, 30, 14]
-    assert_nil SayWhen.parse('31st of next month', :now => Time.local(2026, 1, 5))
+    assert_nil NeoChronic.parse('31st of next month', :now => Time.local(2026, 1, 5))
   end
 
   def test_formats
@@ -60,6 +60,6 @@ class TestFixes < TestCase
   end
 
   def test_text_without_a_date
-    ['first', 'nineteenth', 'a cat', 'a ', '5th month'].each { |text| assert_nil SayWhen.parse(text), text }
+    ['first', 'nineteenth', 'a cat', 'a ', '5th month'].each { |text| assert_nil NeoChronic.parse(text), text }
   end
 end

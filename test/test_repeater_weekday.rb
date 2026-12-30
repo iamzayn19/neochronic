@@ -7,7 +7,7 @@ class TestRepeaterWeekday < TestCase
   end
 
   def test_next_future
-    weekdays = SayWhen::RepeaterWeekday.new(:weekday)
+    weekdays = NeoChronic::RepeaterWeekday.new(:weekday)
     weekdays.start = @now
 
     next1_weekday = weekdays.next(:future) # Tues
@@ -32,7 +32,7 @@ class TestRepeaterWeekday < TestCase
   end
 
   def test_next_past
-    weekdays = SayWhen::RepeaterWeekday.new(:weekday)
+    weekdays = NeoChronic::RepeaterWeekday.new(:weekday)
     weekdays.start = @now
 
     last1_weekday = weekdays.next(:past) # Fri
@@ -45,9 +45,9 @@ class TestRepeaterWeekday < TestCase
   end
 
   def test_offset
-    span = SayWhen::Span.new(@now, @now + 1)
+    span = NeoChronic::Span.new(@now, @now + 1)
 
-    offset_span = SayWhen::RepeaterWeekday.new(:weekday).offset(span, 5, :future)
+    offset_span = NeoChronic::RepeaterWeekday.new(:weekday).offset(span, 5, :future)
 
     assert_equal Time.local(2007, 6, 18, 14), offset_span.begin
     assert_equal Time.local(2007, 6, 18, 14, 0, 1), offset_span.end

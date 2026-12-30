@@ -7,7 +7,7 @@ class TestRepeaterHour < TestCase
   end
 
   def test_next_future
-    hours = SayWhen::RepeaterHour.new(:hour)
+    hours = NeoChronic::RepeaterHour.new(:hour)
     hours.start = @now
 
     next_hour = hours.next(:future)
@@ -20,7 +20,7 @@ class TestRepeaterHour < TestCase
   end
 
   def test_next_past
-    hours = SayWhen::RepeaterHour.new(:hour)
+    hours = NeoChronic::RepeaterHour.new(:hour)
     hours.start = @now
 
     past_hour = hours.next(:past)
@@ -35,7 +35,7 @@ class TestRepeaterHour < TestCase
   def test_this
     @now = Time.local(2006, 8, 16, 14, 30)
 
-    hours = SayWhen::RepeaterHour.new(:hour)
+    hours = NeoChronic::RepeaterHour.new(:hour)
     hours.start = @now
 
     this_hour = hours.this(:future)
@@ -52,14 +52,14 @@ class TestRepeaterHour < TestCase
   end
 
   def test_offset
-    span = SayWhen::Span.new(@now, @now + 1)
+    span = NeoChronic::Span.new(@now, @now + 1)
 
-    offset_span = SayWhen::RepeaterHour.new(:hour).offset(span, 3, :future)
+    offset_span = NeoChronic::RepeaterHour.new(:hour).offset(span, 3, :future)
 
     assert_equal Time.local(2006, 8, 16, 17), offset_span.begin
     assert_equal Time.local(2006, 8, 16, 17, 0, 1), offset_span.end
 
-    offset_span = SayWhen::RepeaterHour.new(:hour).offset(span, 24, :past)
+    offset_span = NeoChronic::RepeaterHour.new(:hour).offset(span, 24, :past)
 
     assert_equal Time.local(2006, 8, 15, 14), offset_span.begin
     assert_equal Time.local(2006, 8, 15, 14, 0, 1), offset_span.end

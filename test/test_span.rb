@@ -8,12 +8,12 @@ class TestSpan < TestCase
   end
 
   def test_span_width
-    span = SayWhen::Span.new(Time.local(2006, 8, 16, 0), Time.local(2006, 8, 17, 0))
+    span = NeoChronic::Span.new(Time.local(2006, 8, 16, 0), Time.local(2006, 8, 17, 0))
     assert_equal((60 * 60 * 24), span.width)
   end
 
   def test_span_math
-    s = SayWhen::Span.new(1, 2)
+    s = NeoChronic::Span.new(1, 2)
     assert_equal 2, (s + 1).begin
     assert_equal 3, (s + 1).end
     assert_equal 0, (s - 1).begin

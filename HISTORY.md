@@ -1,3 +1,22 @@
+# 1.0.0 / 2026-12-30
+
+First release as SayWhen, a fork of Chronic. Issue numbers are from
+[mojombo/chronic](https://github.com/mojombo/chronic/issues).
+
+* Rename `Chronic` to `SayWhen`
+* Days and weeks keep the time of day when clocks change
+  (#177, #228, #288, #328, #329, #331, #366, #373, #389)
+* Fix a crash on "last night" on the 1st of a month
+* Fix a crash on "1 year, 7 months ago", and parse it (#415)
+* Return `nil` instead of raising for text like "first" (#271)
+* Fix "the 1st of next month" (#247)
+* Don't read "a" as 1 o'clock (#343, #402)
+* Two digit years respect the `:now` option (#435)
+* Parse "9am tomorrow" (#84), "in a week" (#378), "Jan 1, 12:00 noon" (#225),
+  "1st monday this month" (#253), "3rd thursday of the month" (#332)
+  and "Thursday 7 March 2019" (#386)
+* Needs Ruby 3.0 or later
+
 # 0.10.2 / 2013-09-09
 
 * Fix 1.8.7 support (due to be dropped in 0.11.0)

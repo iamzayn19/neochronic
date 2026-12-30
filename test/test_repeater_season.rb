@@ -7,7 +7,7 @@ class TestRepeaterSeason < TestCase
   end
 
   def test_next_future
-    seasons = Chronic::RepeaterSeason.new(:season)
+    seasons = SayWhen::RepeaterSeason.new(:season)
     seasons.start = @now
 
     next_season = seasons.next(:future)
@@ -16,7 +16,7 @@ class TestRepeaterSeason < TestCase
   end
 
   def test_next_past
-    seasons = Chronic::RepeaterSeason.new(:season)
+    seasons = SayWhen::RepeaterSeason.new(:season)
     seasons.start = @now
 
     last_season = seasons.next(:past)
@@ -25,7 +25,7 @@ class TestRepeaterSeason < TestCase
   end
 
   def test_this
-    seasons = Chronic::RepeaterSeason.new(:season)
+    seasons = SayWhen::RepeaterSeason.new(:season)
     seasons.start = @now
 
     this_season = seasons.this(:future)

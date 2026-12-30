@@ -7,7 +7,7 @@ class TestRepeaterDayPortion < TestCase
   end
   
   def test_am_future
-    day_portion = Chronic::RepeaterDayPortion.new(:am)
+    day_portion = SayWhen::RepeaterDayPortion.new(:am)
     day_portion.start = @now
     
     next_time = day_portion.next(:future)
@@ -20,7 +20,7 @@ class TestRepeaterDayPortion < TestCase
   end
 
   def test_am_past
-    day_portion = Chronic::RepeaterDayPortion.new(:am)
+    day_portion = SayWhen::RepeaterDayPortion.new(:am)
     day_portion.start = @now
     
     next_time = day_portion.next(:past)
@@ -34,7 +34,7 @@ class TestRepeaterDayPortion < TestCase
   
   def test_am_future_with_daylight_savings_time_boundary
     @now = Time.local(2012,11,3,0,0,0)
-    day_portion = Chronic::RepeaterDayPortion.new(:am)
+    day_portion = SayWhen::RepeaterDayPortion.new(:am)
     day_portion.start = @now
     
     next_time = day_portion.next(:future)
@@ -48,7 +48,7 @@ class TestRepeaterDayPortion < TestCase
   end
 
   def test_pm_future
-    day_portion = Chronic::RepeaterDayPortion.new(:pm)
+    day_portion = SayWhen::RepeaterDayPortion.new(:pm)
     day_portion.start = @now
     
     next_time = day_portion.next(:future)
@@ -61,7 +61,7 @@ class TestRepeaterDayPortion < TestCase
   end
 
   def test_pm_past
-    day_portion = Chronic::RepeaterDayPortion.new(:pm)
+    day_portion = SayWhen::RepeaterDayPortion.new(:pm)
     day_portion.start = @now
     
     next_time = day_portion.next(:past)
@@ -75,7 +75,7 @@ class TestRepeaterDayPortion < TestCase
   
   def test_pm_future_with_daylight_savings_time_boundary
     @now = Time.local(2012,11,3,0,0,0)
-    day_portion = Chronic::RepeaterDayPortion.new(:pm)
+    day_portion = SayWhen::RepeaterDayPortion.new(:pm)
     day_portion.start = @now
     
     next_time = day_portion.next(:future)
@@ -89,7 +89,7 @@ class TestRepeaterDayPortion < TestCase
   end
 
   def test_morning_future
-    day_portion = Chronic::RepeaterDayPortion.new(:morning)
+    day_portion = SayWhen::RepeaterDayPortion.new(:morning)
     day_portion.start = @now
     
     next_time = day_portion.next(:future)
@@ -102,7 +102,7 @@ class TestRepeaterDayPortion < TestCase
   end
 
   def test_morning_past
-    day_portion = Chronic::RepeaterDayPortion.new(:morning)
+    day_portion = SayWhen::RepeaterDayPortion.new(:morning)
     day_portion.start = @now
     
     next_time = day_portion.next(:past)
@@ -116,7 +116,7 @@ class TestRepeaterDayPortion < TestCase
   
   def test_morning_future_with_daylight_savings_time_boundary
     @now = Time.local(2012,11,3,0,0,0)
-    day_portion = Chronic::RepeaterDayPortion.new(:morning)
+    day_portion = SayWhen::RepeaterDayPortion.new(:morning)
     day_portion.start = @now
     
     next_time = day_portion.next(:future)
@@ -130,7 +130,7 @@ class TestRepeaterDayPortion < TestCase
   end
 
   def test_afternoon_future
-    day_portion = Chronic::RepeaterDayPortion.new(:afternoon)
+    day_portion = SayWhen::RepeaterDayPortion.new(:afternoon)
     day_portion.start = @now
     
     next_time = day_portion.next(:future)
@@ -143,7 +143,7 @@ class TestRepeaterDayPortion < TestCase
   end
 
   def test_afternoon_past
-    day_portion = Chronic::RepeaterDayPortion.new(:afternoon)
+    day_portion = SayWhen::RepeaterDayPortion.new(:afternoon)
     day_portion.start = @now
     
     next_time = day_portion.next(:past)
@@ -157,7 +157,7 @@ class TestRepeaterDayPortion < TestCase
   
   def test_afternoon_future_with_daylight_savings_time_boundary
     @now = Time.local(2012,11,3,0,0,0)
-    day_portion = Chronic::RepeaterDayPortion.new(:afternoon)
+    day_portion = SayWhen::RepeaterDayPortion.new(:afternoon)
     day_portion.start = @now
     
     next_time = day_portion.next(:future)
@@ -171,7 +171,7 @@ class TestRepeaterDayPortion < TestCase
   end
 
   def test_evening_future
-    day_portion = Chronic::RepeaterDayPortion.new(:evening)
+    day_portion = SayWhen::RepeaterDayPortion.new(:evening)
     day_portion.start = @now
     
     next_time = day_portion.next(:future)
@@ -184,7 +184,7 @@ class TestRepeaterDayPortion < TestCase
   end
 
   def test_evening_past
-    day_portion = Chronic::RepeaterDayPortion.new(:evening)
+    day_portion = SayWhen::RepeaterDayPortion.new(:evening)
     day_portion.start = @now
     
     next_time = day_portion.next(:past)
@@ -198,7 +198,7 @@ class TestRepeaterDayPortion < TestCase
   
   def test_evening_future_with_daylight_savings_time_boundary
     @now = Time.local(2012,11,3,0,0,0)
-    day_portion = Chronic::RepeaterDayPortion.new(:evening)
+    day_portion = SayWhen::RepeaterDayPortion.new(:evening)
     day_portion.start = @now
     
     next_time = day_portion.next(:future)
@@ -212,7 +212,7 @@ class TestRepeaterDayPortion < TestCase
   end
 
   def test_night_future
-    day_portion = Chronic::RepeaterDayPortion.new(:night)
+    day_portion = SayWhen::RepeaterDayPortion.new(:night)
     day_portion.start = @now
     
     next_time = day_portion.next(:future)
@@ -225,7 +225,7 @@ class TestRepeaterDayPortion < TestCase
   end
 
   def test_night_past
-    day_portion = Chronic::RepeaterDayPortion.new(:night)
+    day_portion = SayWhen::RepeaterDayPortion.new(:night)
     day_portion.start = @now
     
     next_time = day_portion.next(:past)
@@ -239,7 +239,7 @@ class TestRepeaterDayPortion < TestCase
   
   def test_night_future_with_daylight_savings_time_boundary
     @now = Time.local(2012,11,3,0,0,0)
-    day_portion = Chronic::RepeaterDayPortion.new(:night)
+    day_portion = SayWhen::RepeaterDayPortion.new(:night)
     day_portion.start = @now
     
     next_time = day_portion.next(:future)

@@ -1,56 +1,79 @@
-Chronic
-=======
+# SayWhen
 
-Chronic is a natural language date/time parser written in pure Ruby. See below
-for the wide variety of formats Chronic will parse.
+Turn text like "next friday 3pm" into a Ruby `Time`.
 
-## Installation
+SayWhen is a maintained fork of [Chronic](https://github.com/mojombo/chronic), whose last release
+was in 2013. The API and options are the same. The bugs below are fixed.
+
+## Install
 
 ```
-$ gem install chronic
+$ gem install saywhen
 ```
+
+Coming from Chronic, change the gem name and the constant:
+
+```ruby
+SayWhen.parse('tomorrow at 9am')   # was Chronic.parse('tomorrow at 9am')
+```
+
+## What's fixed
+
+| Text | Chronic 0.10.2 | SayWhen |
+|---|---|---|
+| `today at noon`, on the day clocks go forward | midnight, the next day | noon today |
+| `27-03-2016 00:30`, London | 28 March 2016 | 27 March 2016 |
+| `yesterday at 9am`, the day after clocks go forward | `nil` | 9am yesterday |
+| `last night`, on the 1st of any month | `ArgumentError` | last night |
+| `the 1st of next month`, on 30 December 2026 | 1 December 2027 | 1 January 2027 |
+| `1 year, 7 months ago` | `NoMethodError` | works |
+| `first` | `ArgumentError` | `nil` |
+| `a cat` | 1pm | `nil` |
+| `9am tomorrow`, `in a week`, `Thursday 7 March 2019` | `nil` | works |
+
+The full list is in [HISTORY.md](HISTORY.md).
 
 ## Usage
 
 ```ruby
-require 'chronic'
+require 'saywhen'
 
 Time.now   #=> Sun Aug 27 23:18:25 PDT 2006
 
-Chronic.parse('tomorrow')
+SayWhen.parse('tomorrow')
   #=> Mon Aug 28 12:00:00 PDT 2006
 
-Chronic.parse('monday', :context => :past)
+SayWhen.parse('monday', :context => :past)
   #=> Mon Aug 21 12:00:00 PDT 2006
 
-Chronic.parse('this tuesday 5:00')
+SayWhen.parse('this tuesday 5:00')
   #=> Tue Aug 29 17:00:00 PDT 2006
 
-Chronic.parse('this tuesday 5:00', :ambiguous_time_range => :none)
+SayWhen.parse('this tuesday 5:00', :ambiguous_time_range => :none)
   #=> Tue Aug 29 05:00:00 PDT 2006
 
-Chronic.parse('may 27th', :now => Time.local(2000, 1, 1))
+SayWhen.parse('may 27th', :now => Time.local(2000, 1, 1))
   #=> Sat May 27 12:00:00 PDT 2000
 
-Chronic.parse('may 27th', :guess => false)
+SayWhen.parse('may 27th', :guess => false)
   #=> Sun May 27 00:00:00 PDT 2007..Mon May 28 00:00:00 PDT 2007
 
-Chronic.parse('6/4/2012', :endian_precedence => :little)
+SayWhen.parse('6/4/2012', :endian_precedence => :little)
   #=> Fri Apr 06 00:00:00 PDT 2012
 
-Chronic.parse('INVALID DATE')
+SayWhen.parse('INVALID DATE')
   #=> nil
 ```
 
-If the parser can find a date or time, either a Time or Chronic::Span
+If the parser can find a date or time, either a Time or SayWhen::Span
 will be returned (depending on the value of `:guess`). If no
 date or time can be found, `nil` will be returned.
 
-See `Chronic.parse` for detailed usage instructions.
+See `SayWhen.parse` for detailed usage instructions.
 
 ## Examples
 
-Chronic can parse a huge variety of date and time formats. Following is a
+SayWhen can parse a huge variety of date and time formats. Following is a
 small sample of strings that will be properly parsed. Parsing is case
 insensitive and will handle common abbreviations and misspellings.
 
@@ -83,6 +106,7 @@ insensitive and will handle common abbreviations and misspellings.
 * last friday at 20:00
 * last week tuesday
 * tomorrow at 6:45pm
+* 9am tomorrow
 * afternoon yesterday
 * thursday last week
 
@@ -90,6 +114,8 @@ insensitive and will handle common abbreviations and misspellings.
 
 * 3 years ago
 * a year ago
+* 1 year, 7 months ago
+* in a week
 * 5 months before now
 * 7 hours ago
 * 7 days from now
@@ -100,6 +126,8 @@ insensitive and will handle common abbreviations and misspellings.
 * 7 hours before tomorrow at noon
 * 3rd wednesday in november
 * 3rd month next year
+* 1st monday this month
+* the 1st of next month
 * 3rd thursday this september
 * 4th day last week
 * fourteenth of june 2010 at eleven o'clock in the evening
@@ -143,7 +171,7 @@ insensitive and will handle common abbreviations and misspellings.
 
 ## Time Zones
 
-Chronic allows you to set which Time class to use when constructing times. By
+SayWhen allows you to set which Time class to use when constructing times. By
 default, the built in Ruby time class creates times in your system's local
 time zone. You can set this to something like ActiveSupport's
 [TimeZone](http://api.rubyonrails.org/classes/ActiveSupport/TimeZone.html)
@@ -151,14 +179,14 @@ class to get full time zone support.
 
 ```
 >> Time.zone = "UTC"
->> Chronic.time_class = Time.zone
->> Chronic.parse("June 15 2006 at 5:45 AM")
+>> SayWhen.time_class = Time.zone
+>> SayWhen.parse("June 15 2006 at 5:45 AM")
 => Thu, 15 Jun 2006 05:45:00 UTC +00:00
 ```
 
 ## Limitations
 
-Chronic uses Ruby's built in Time class for all time storage and computation.
+SayWhen uses Ruby's built in Time class for all time storage and computation.
 Because of this, only times that the Time class can handle will be properly
 parsed. Parsing for times outside of this range will simply return `nil`.
 Support for a wider range of times is planned for a future release.
@@ -166,20 +194,15 @@ Support for a wider range of times is planned for a future release.
 
 ## Contribute
 
-If you'd like to hack on Chronic, start by forking the repo on GitHub:
+Bug reports and pull requests are welcome. Include the text, the time it was parsed at and your
+time zone. Run the tests in more than one zone:
 
-https://github.com/mojombo/chronic
+```
+$ bundle exec rake
+$ TZ=America/Chicago bundle exec rake
+```
 
-The best way to get your changes merged back into core is as follows:
+## Credits
 
-1. Clone down your fork
-1. Create a thoughtfully named topic branch to contain your change
-1. Install the development dependencies by running `bundle install`
-1. Hack away
-1. Add tests and make sure everything still passes by running `bundle exec rake`
-1. Ensure your tests pass in multiple timezones. ie `TZ=utc bundle exec rake` `TZ=BST bundle exec rake`
-1. If you are adding new functionality, document it in the README
-1. Do not change the version number, we will do that on our end
-1. If necessary, rebase your commits into logical chunks, without errors
-1. Push the branch up to GitHub
-1. Send a pull request for your branch
+Chronic was written by Tom Preston-Werner, Lee Jarvis and its
+[contributors](https://github.com/mojombo/chronic/graphs/contributors). MIT license, see [LICENSE](LICENSE).

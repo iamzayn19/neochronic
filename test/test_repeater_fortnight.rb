@@ -7,7 +7,7 @@ class TestRepeaterFortnight < TestCase
   end
 
   def test_next_future
-    fortnights = Chronic::RepeaterFortnight.new(:fortnight)
+    fortnights = SayWhen::RepeaterFortnight.new(:fortnight)
     fortnights.start = @now
 
     next_fortnight = fortnights.next(:future)
@@ -20,7 +20,7 @@ class TestRepeaterFortnight < TestCase
   end
 
   def test_next_past
-    fortnights = Chronic::RepeaterFortnight.new(:fortnight)
+    fortnights = SayWhen::RepeaterFortnight.new(:fortnight)
     fortnights.start = @now
 
     last_fortnight = fortnights.next(:past)
@@ -33,7 +33,7 @@ class TestRepeaterFortnight < TestCase
   end
 
   def test_this_future
-    fortnights = Chronic::RepeaterFortnight.new(:fortnight)
+    fortnights = SayWhen::RepeaterFortnight.new(:fortnight)
     fortnights.start = @now
 
     this_fortnight = fortnights.this(:future)
@@ -42,7 +42,7 @@ class TestRepeaterFortnight < TestCase
   end
 
   def test_this_past
-    fortnights = Chronic::RepeaterFortnight.new(:fortnight)
+    fortnights = SayWhen::RepeaterFortnight.new(:fortnight)
     fortnights.start = @now
 
     this_fortnight = fortnights.this(:past)
@@ -51,9 +51,9 @@ class TestRepeaterFortnight < TestCase
   end
 
   def test_offset
-    span = Chronic::Span.new(@now, @now + 1)
+    span = SayWhen::Span.new(@now, @now + 1)
 
-    offset_span = Chronic::RepeaterWeek.new(:week).offset(span, 3, :future)
+    offset_span = SayWhen::RepeaterWeek.new(:week).offset(span, 3, :future)
 
     assert_equal Time.local(2006, 9, 6, 14), offset_span.begin
     assert_equal Time.local(2006, 9, 6, 14, 0, 1), offset_span.end

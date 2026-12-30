@@ -7,7 +7,7 @@ class TestRepeaterYear < TestCase
   end
 
   def test_next_future
-    years = Chronic::RepeaterYear.new(:year)
+    years = SayWhen::RepeaterYear.new(:year)
     years.start = @now
 
     next_year = years.next(:future)
@@ -20,7 +20,7 @@ class TestRepeaterYear < TestCase
   end
 
   def test_next_past
-    years = Chronic::RepeaterYear.new(:year)
+    years = SayWhen::RepeaterYear.new(:year)
     years.start = @now
 
     last_year = years.next(:past)
@@ -33,7 +33,7 @@ class TestRepeaterYear < TestCase
   end
 
   def test_this
-    years = Chronic::RepeaterYear.new(:year)
+    years = SayWhen::RepeaterYear.new(:year)
     years.start = @now
 
     this_year = years.this(:future)
@@ -46,21 +46,21 @@ class TestRepeaterYear < TestCase
   end
 
   def test_offset
-    span = Chronic::Span.new(@now, @now + 1)
+    span = SayWhen::Span.new(@now, @now + 1)
 
-    offset_span = Chronic::RepeaterYear.new(:year).offset(span, 3, :future)
+    offset_span = SayWhen::RepeaterYear.new(:year).offset(span, 3, :future)
 
     assert_equal Time.local(2009, 8, 16, 14), offset_span.begin
     assert_equal Time.local(2009, 8, 16, 14, 0, 1), offset_span.end
 
-    offset_span = Chronic::RepeaterYear.new(:year).offset(span, 10, :past)
+    offset_span = SayWhen::RepeaterYear.new(:year).offset(span, 10, :past)
 
     assert_equal Time.local(1996, 8, 16, 14), offset_span.begin
     assert_equal Time.local(1996, 8, 16, 14, 0, 1), offset_span.end
 
     now = Time.local(2008, 2, 29)
-    span = Chronic::Span.new(now, now + 1)
-    offset_span = Chronic::RepeaterYear.new(:year).offset(span, 1, :past)
+    span = SayWhen::Span.new(now, now + 1)
+    offset_span = SayWhen::RepeaterYear.new(:year).offset(span, 1, :past)
 
     assert_equal Time.local(2007, 2, 28), offset_span.begin
     assert_equal Time.local(2007, 2, 28, 0, 0, 1), offset_span.end

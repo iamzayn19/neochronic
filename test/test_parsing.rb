@@ -9,41 +9,41 @@ class TestParsing < TestCase
   end
 
   def test_handle_generic
-    time = Chronic.parse("2012-08-02T13:00:00")
+    time = SayWhen.parse("2012-08-02T13:00:00")
     assert_equal Time.local(2012, 8, 2, 13), time
 
-    time = Chronic.parse("2012-08-02T13:00:00+01:00")
+    time = SayWhen.parse("2012-08-02T13:00:00+01:00")
     assert_equal Time.utc(2012, 8, 2, 12), time
 
-    time = Chronic.parse("2012-08-02T08:00:00-04:00")
+    time = SayWhen.parse("2012-08-02T08:00:00-04:00")
     assert_equal Time.utc(2012, 8, 2, 12), time
 
-    time = Chronic.parse("2013-08-01T19:30:00.345-07:00")
+    time = SayWhen.parse("2013-08-01T19:30:00.345-07:00")
     time2 = Time.parse("2013-08-01 019:30:00.345-07:00")
     assert_in_delta time, time2, 0.001
 
-    time = Chronic.parse("2013-08-01T19:30:00.34-07:00")
+    time = SayWhen.parse("2013-08-01T19:30:00.34-07:00")
     time2 = Time.parse("2013-08-01T19:30:00.34-07:00")
     assert_in_delta time, time2, 0.001
 
-    time = Chronic.parse("2013-08-01T19:30:00.3456789-07:00")
+    time = SayWhen.parse("2013-08-01T19:30:00.3456789-07:00")
     time2 = Time.parse("2013-08-01T19:30:00.3456789-07:00")
     assert_in_delta time, time2, 0.001
 
-    time = Chronic.parse("2012-08-02T12:00:00Z")
+    time = SayWhen.parse("2012-08-02T12:00:00Z")
     assert_equal Time.utc(2012, 8, 2, 12), time
 
-    time = Chronic.parse("2012-01-03 01:00:00.100")
+    time = SayWhen.parse("2012-01-03 01:00:00.100")
     time2 = Time.parse("2012-01-03 01:00:00.100")
     assert_in_delta time, time2, 0.001
 
-    time = Chronic.parse("2012-01-03 01:00:00.234567")
+    time = SayWhen.parse("2012-01-03 01:00:00.234567")
     time2 = Time.parse("2012-01-03 01:00:00.234567")
     assert_in_delta time, time2, 0.000001
 
-    assert_nil Chronic.parse("1/1/32.1")
+    assert_nil SayWhen.parse("1/1/32.1")
 
-    time = Chronic.parse("28th", {:guess => :begin})
+    time = SayWhen.parse("28th", {:guess => :begin})
     assert_equal Time.new(Time.now.year, Time.now.month, 28), time
   end
 
@@ -576,7 +576,7 @@ class TestParsing < TestCase
     time = parse_now("5")
     assert_equal Time.local(2006, 8, 16, 17), time
 
-    time = Chronic.parse("5", :now => Time.local(2006, 8, 16, 3, 0, 0, 0), :ambiguous_time_range => :none)
+    time = SayWhen.parse("5", :now => Time.local(2006, 8, 16, 3, 0, 0, 0), :ambiguous_time_range => :none)
     assert_equal Time.local(2006, 8, 16, 5), time
 
     time = parse_now("13:00")
@@ -673,7 +673,7 @@ class TestParsing < TestCase
     time = parse_now("this month", :context => :past)
     assert_equal Time.local(2006, 8, 8, 12), time
 
-    time = Chronic.parse("next month", :now => Time.local(2006, 11, 15))
+    time = SayWhen.parse("next month", :now => Time.local(2006, 11, 15))
     assert_equal Time.local(2006, 12, 16, 12), time
 
     # month name
@@ -998,7 +998,7 @@ class TestParsing < TestCase
     time = parse_now("20 seconds from now")
     assert_equal Time.local(2006, 8, 16, 14, 0, 20), time
 
-    time = Chronic.parse("2 months ago", :now => Time.parse("2007-03-07 23:30"))
+    time = SayWhen.parse("2 months ago", :now => Time.parse("2007-03-07 23:30"))
     assert_equal Time.local(2007, 1, 7, 23, 30), time
 
     # Two repeaters
@@ -1081,7 +1081,7 @@ class TestParsing < TestCase
     assert_equal Time.local(2006, 11), span.begin
     assert_equal Time.local(2006, 12), span.end
 
-    span = Chronic.parse("weekend" , :now => @time_2006_08_16_14_00_00, :guess => false)
+    span = SayWhen.parse("weekend" , :now => @time_2006_08_16_14_00_00, :guess => false)
     assert_equal Time.local(2006, 8, 19), span.begin
     assert_equal Time.local(2006, 8, 21), span.end
   end
@@ -1093,11 +1093,11 @@ class TestParsing < TestCase
     expect_for_little_endian = Time.local(2007, 2, 11, 12)
 
     # default precedence should be toward middle endianness
-    assert_equal expect_for_middle_endian, Chronic.parse(date)
+    assert_equal expect_for_middle_endian, SayWhen.parse(date)
 
-    assert_equal expect_for_middle_endian, Chronic.parse(date, :endian_precedence => [:middle, :little])
+    assert_equal expect_for_middle_endian, SayWhen.parse(date, :endian_precedence => [:middle, :little])
 
-    assert_equal expect_for_little_endian, Chronic.parse(date, :endian_precedence => [:little, :middle])
+    assert_equal expect_for_little_endian, SayWhen.parse(date, :endian_precedence => [:little, :middle])
   end
 
   def test_parse_words
@@ -1403,33 +1403,33 @@ class TestParsing < TestCase
   # end
 
   def test_days_in_november
-    t1 = Chronic.parse('1st thursday in november', :now => Time.local(2007))
+    t1 = SayWhen.parse('1st thursday in november', :now => Time.local(2007))
     assert_equal Time.local(2007, 11, 1, 12), t1
 
-    t1 = Chronic.parse('1st friday in november', :now => Time.local(2007))
+    t1 = SayWhen.parse('1st friday in november', :now => Time.local(2007))
     assert_equal Time.local(2007, 11, 2, 12), t1
 
-    t1 = Chronic.parse('1st saturday in november', :now => Time.local(2007))
+    t1 = SayWhen.parse('1st saturday in november', :now => Time.local(2007))
     assert_equal Time.local(2007, 11, 3, 12), t1
 
-    # t1 = Chronic.parse('1st sunday in november', :now => Time.local(2007))
+    # t1 = SayWhen.parse('1st sunday in november', :now => Time.local(2007))
     # assert_equal Time.local(2007, 11, 4, 12), t1
 
-    # Chronic.debug = true
+    # SayWhen.debug = true
     #
-    # t1 = Chronic.parse('1st monday in november', :now => Time.local(2007))
+    # t1 = SayWhen.parse('1st monday in november', :now => Time.local(2007))
     # assert_equal Time.local(2007, 11, 5, 11), t1
   end
 
   def test_now_changes
-    t1 = Chronic.parse("now")
+    t1 = SayWhen.parse("now")
     sleep 0.1
-    t2 = Chronic.parse("now")
+    t2 = SayWhen.parse("now")
     refute_equal t1, t2
   end
 
   def test_noon
-    t1 = Chronic.parse('2011-01-01 at noon', :ambiguous_time_range => :none)
+    t1 = SayWhen.parse('2011-01-01 at noon', :ambiguous_time_range => :none)
     assert_equal Time.local(2011, 1, 1, 12, 0), t1
   end
 
@@ -1525,9 +1525,9 @@ class TestParsing < TestCase
 
   private
   def parse_now(string, options={})
-    Chronic.parse(string, {:now => TIME_2006_08_16_14_00_00 }.merge(options))
+    SayWhen.parse(string, {:now => TIME_2006_08_16_14_00_00 }.merge(options))
   end
   def pre_normalize(s)
-    Chronic::Parser.new.pre_normalize s
+    SayWhen::Parser.new.pre_normalize s
   end
 end

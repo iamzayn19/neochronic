@@ -1,7 +1,5 @@
-unless defined? SayWhen
-  $:.unshift File.expand_path('../../lib', __FILE__)
-  require 'saywhen'
-end
+$:.unshift File.expand_path('../../lib', __FILE__)
+require 'saywhen'
 
 require 'minitest/autorun'
 
